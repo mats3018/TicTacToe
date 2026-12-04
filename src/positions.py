@@ -1,6 +1,6 @@
 from src.constants import CROSS
 from src.board import Board
-from src.symmetry import e, canonical
+from src.symmetry import e
 
 def all_positions(key_function = e):
     positions = {}

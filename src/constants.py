@@ -10,3 +10,9 @@ WINNING_LINES = (
     (0, 3, 6), (1, 4, 7), (2, 5, 8),
     (0, 4, 8), (2, 4, 6)
 )
+
+# Bead weights for MENACE learning
+INITIAL_WEIGHT = 3
+REWARD_WIN = 3
+REWARD_DRAW = 1
+PENALTY_LOSS = -1

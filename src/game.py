@@ -6,9 +6,12 @@ from src.player import Player
 
 class Game:
 
-    def __init__(self, player_x=Player(CROSS), player_o=Player(CIRCLE)):
+    def __init__(self, player_x=None, player_o=None):
         self.board = Board()
-        self.players = {CROSS: player_x, CIRCLE: player_o}
+        self.players = {
+            CROSS: player_x or Player(CROSS),
+            CIRCLE: player_o or Player(CIRCLE),
+        }
         self.current_player = CROSS
 
     def turn(self):
@@ -23,6 +26,3 @@ class Game:
 
     def winner(self):
         return self.board.winner()
-
-
-

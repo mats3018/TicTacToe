@@ -11,7 +11,7 @@ class Board:
             value = self.board[a]
             if value == self.board[b] ==self.board[c] and value != EMPTY:
                 return value
-        return 0
+        return EMPTY
 
     def set(self, index, symbol):
         if symbol not in (CROSS, CIRCLE):
@@ -44,13 +44,13 @@ class Board:
             p[8], p[7], p[6],
         ))
 
-    def __eq__(self, value):
-        if not isinstance(value, Board):
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Board):
             return False
-        return self.board == value.board
+        return self.board == other.board
 
     def __hash__(self):
-        return self.board.__hash__()
+        return hash(self.board)
 
     def __str__(self):
         p = self.board

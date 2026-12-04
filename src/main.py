@@ -17,19 +17,20 @@ def train_menace():
     while True:
         try:
             training_games = int(input("How many games should menace train? "))
-            index = 0
-            menace_x = Menace(CROSS)
-            menace_o = Menace(CIRCLE)
-            while index < training_games:
-                game = Game(menace_x, menace_o)
-                while not game.game_over():
-                    game.turn()
-                menace_o.learn(game.winner())
-                menace_x.learn(game.winner())
-                index += 1
-            return menace_x
+            break
         except ValueError:
-            print("Invalid number close program")
+            print("Please enter a whole number.")
+
+    menace_x = Menace(CROSS)
+    menace_o = Menace(CIRCLE)
+    for _ in range(training_games):
+        game = Game(menace_x, menace_o)
+        while not game.game_over():
+            game.turn()
+        winner = game.winner()
+        menace_x.learn(winner)
+        menace_o.learn(winner)
+    return menace_x
 
 
 
@@ -54,14 +55,14 @@ def run():
     while not game.game_over():
         print(game.board)
         game.turn()
-    else:
-        winner = game.winner()
-        for player in game.players.values():
-            player.learn(winner)
-        print(game.board)
+    print(game.board)
 
-    if game.winner() != EMPTY:
-        print(f"Congrats the player {LABELS[game.winner()]} won the game!")
+    winner = game.winner()
+    for player in game.players.values():
+        player.learn(winner)
+
+    if winner != EMPTY:
+        print(f"Congrats the player {LABELS[winner]} won the game!")
     else:
         print("The game ended in a draw!")
 
